@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Ceria: Bentuk &amp; Hitung Pancaindra</title>
+  <style>
+    :root {
+      --bg-sky: #e0f2fe;
+      --bg-sun: #fef9c3;
+      --bg-mint: #dcfce7;
+      --card: #ffffff;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --orange: #f97316;
+      --orange-dark: #c2410c;
+      --green: #22c55e;
+      --green-dark: #15803d;
+      --green-soft: #dcfce7;
+      --yellow: #facc15;
+      --red: #ef4444;
+      --red-soft: #fee2e2;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #bae6fd;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --shadow: 0 10px 24px rgba(2, 132, 199, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(150deg, var(--bg-sky) 0%, var(--bg-sun) 50%, var(--bg-mint) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      font-size: 16px;
+    }
+
+    /* HEADER TETAP DENGAN BIODATA GURU DI SUDUT KIRI ATAS */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.1);
+    }
+
+    .teacher-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(14, 165, 233, 0.25);
+      max-width: 100%;
+    }
+
+    .teacher-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .teacher-info {
+      font-size: 0.85rem;
+      line-height: 1.2;
+    }
+
+    .teacher-info .label {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.92;
+      font-weight: 700;
+    }
+
+    .teacher-info .name {
+      font-weight: 900;
+      font-size: 0.95rem;
+    }
+
+    .teacher-info .school {
+      font-weight: 800;
+      color: #fef08a;
+      font-size: 0.82rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .hdr-btn:hover { background: var(--bg-sky); }
+    .hdr-btn:active { transform: scale(0.95); }
+    .hdr-btn.reset-btn {
+      border-color: #fecaca;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+    .hdr-btn.reset-btn:hover { background: #fee2e2; }
+
+    /* LAYOUT UTAMA */
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .screen {
+      display: none;
+      animation: popIn 0.28s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      border: 3px solid #dbeafe;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid #facc15;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+      color: #0369a1;
+      margin: 6px 0 10px;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    h2 {
+      color: #0369a1;
+      margin-top: 0;
+      font-size: clamp(1.3rem, 3vw, 1.7rem);
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin: 0 auto 18px;
+      max-width: 680px;
+      font-weight: 600;
+    }
+
+    /* SHOWCASE 5 PANCAINDRA */
+    .senses-showcase {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 18px 0 20px;
+    }
+
+    .sense-card-mini {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 12px 8px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #0369a1;
+    }
+
+    .sense-card-mini svg {
+      width: 56px;
+      height: 56px;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    /* FORM NAMA */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: #0369a1;
+      font-size: 0.95rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 3px solid #bae6fd;
+      font-size: 1.05rem;
+      font-weight: 700;
+      outline: none;
+      color: var(--text);
+    }
+
+    .form-group input:focus {
+      border-color: var(--orange);
+    }
+
+    /* TOMBOL BESAR */
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 56px;
+      transition: transform 0.12s, filter 0.15s;
+      font-family: inherit;
+    }
+
+    .btn:active:not(:disabled) { transform: translateY(3px); }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #fb923c, #f97316);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--orange-dark);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #fff;
+      box-shadow: 0 5px 0 #0369a1;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #4ade80, #22c55e);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--green-dark);
+    }
+
+    .btn-soft {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 2px solid #7dd3fc;
+    }
+
+    .btn-danger-soft {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 2px solid #fecaca;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    /* DASHBOARD */
+    .dash-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .stat-pill {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .stat-pill.score {
+      background: #fef9c3;
+      border-color: #facc15;
+      color: #854d0e;
+    }
+
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 22px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #facc15, #f97316);
+      transition: width 0.35s ease;
+    }
+
+    /* KARTU MISI */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mission-card {
+      background: #fff;
+      border: 3px solid #bae6fd;
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.15s;
+    }
+
+    .mission-card:hover { transform: translateY(-3px); }
+    .mission-card.done {
+      border-color: var(--green);
+      background: #f0fdf4;
+    }
+
+    .mission-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .mission-card.done .mission-tag {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* AREA SOAL */
+    .practice-badge {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      color: #92400e;
+      font-weight: 900;
+      padding: 8px 14px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .q-visual {
+      background: #f0f9ff;
+      border: 3px dashed #7dd3fc;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .q-text {
+      font-size: clamp(1.1rem, 2.8vw, 1.35rem);
+      font-weight: 900;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .opt-card {
+      background: #fff;
+      border: 3px solid #bae6fd;
+      border-radius: 20px;
+      padding: 16px 12px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 112px;
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+      font-family: inherit;
+    }
+
+    .opt-card:hover:not(:disabled) {
+      border-color: var(--orange);
+      background: #fff7ed;
+      transform: scale(1.02);
+    }
+
+    .opt-card.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .opt-card.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: #991b1b;
+    }
+
+    /* MENJODOHKAN (MISI 2) */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .match-col-title {
+      text-align: center;
+      font-weight: 900;
+      color: #0369a1;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+
+    .match-btn {
+      width: 100%;
+      background: #fff;
+      border: 3px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      min-height: 78px;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .match-btn svg {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+    }
+
+    .match-btn.active {
+      border-color: var(--orange);
+      background: #ffedd5;
+      transform: scale(1.02);
+    }
+
+    .match-btn.matched {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      cursor: default;
+    }
+
+    .match-btn.flash-wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    /* UMPAN BALIK */
+    .feedback {
+      margin-top: 16px;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .feedback.show { display: block; animation: popIn 0.2s ease; }
+    .feedback.ok { background: var(--green-soft); border: 3px solid var(--green); color: #14532d; }
+    .feedback.no { background: var(--red-soft); border: 3px solid var(--red); color: #7f1d1d; }
+
+    /* HASIL AKHIR */
+    .score-circle {
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      margin: 12px auto;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      border: 6px solid #facc15;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow);
+    }
+
+    .score-circle .big {
+      font-size: 3.1rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .summary-tile {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-radius: 18px;
+      padding: 14px;
+      font-weight: 800;
+    }
+
+    /* MODAL TUJUAN & PETUNJUK */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+      animation: popIn 0.2s ease;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 26px;
+      border: 4px solid #7dd3fc;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      color: #0369a1;
+      font-size: 1.35rem;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      z-index: 140;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show { display: block; }
+
+    /* KONFETI */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* PIAGAM CETAK (PDF) */
+    .print-cert {
+      display: none;
+      border: 12px double #0ea5e9;
+      border-radius: 20px;
+      padding: 36px;
+      text-align: center;
+      background: #fff;
+    }
+
+    @media (max-width: 780px) {
+      .mission-grid, .summary-grid, .options-grid { grid-template-columns: 1fr; }
+      .form-grid, .match-grid { grid-template-columns: 1fr; }
+      .senses-showcase { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .senses-showcase { grid-template-columns: repeat(2, 1fr); }
+      .card { padding: 16px; }
+      .btn { width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .app-header, .screen, .toast, .modal-backdrop, #confetti-canvas { display: none !important; }
+      .print-cert { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- HEADER TETAP DENGAN BIODATA GURU DI SUDUT KIRI ATAS -->
+  <header class="app-header">
+    <div class="teacher-badge" aria-label="Biodata Pembuat Game">
+      <div class="teacher-avatar" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"></path>
+        </svg>
+      </div>
+      <div class="teacher-info">
+        <div class="label">Pembuat Game</div>
+        <div class="name">Ramadhani, S.Pd</div>
+        <div class="school">TK Lignita</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="hdr-btn" id="btn-menu-top" title="Kembali ke Menu Misi">
+        🏠 Menu
+      </button>
+      <button type="button" class="hdr-btn" id="btn-audio" title="Nyalakan atau matikan suara">
+        <span id="audio-icon">🔊</span> <span id="audio-label">Suara On</span>
+      </button>
+      <button type="button" class="hdr-btn reset-btn" id="btn-reset-top" title="Reset sesi permainan">
+        🔄 Reset Sesi
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="screen-home" class="screen active">
+      <div class="card">
+        <div style="text-align:center;">
+          <span class="hero-badge">Jenjang TK • Area Matematika • Bentuk &amp; Fungsi Pancaindra</span>
+        </div>
+        <h1>Petualangan Ceria:<br>Bentuk &amp; Hitung Pancaindra</h1>
+        <p class="subtitle">
+          Ayo bermain sambil belajar mengenal <strong>bentuk geometri</strong>, <strong>jumlah</strong>, dan <strong>fungsi</strong> pancaindra kita!
+        </p>
+
+        <!-- Ilustrasi SVG 5 Pancaindra -->
+        <div class="senses-showcase" aria-label="Ilustrasi lima pancaindra">
+          <div class="sense-card-mini">
+            <svg viewBox="0 0 64 64">
+              <ellipse cx="32" cy="32" rx="26" ry="16" fill="#fff" stroke="#0284c7" stroke-width="4"/>
+              <circle cx="32" cy="32" r="11" fill="#0ea5e9"/>
+              <circle cx="32" cy="32" r="5" fill="#0f172a"/>
+              <circle cx="36" cy="28" r="2.5" fill="#fff"/>
+            </svg>
+            Mata (Bulat)
+          </div>
+          <div class="sense-card-mini">
+            <svg viewBox="0 0 64 64">
+              <ellipse cx="32" cy="32" rx="18" ry="24" fill="#fde68a" stroke="#ea580c" stroke-width="4"/>
+              <path d="M26 24 C36 22 38 38 28 42" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+            Telinga (Oval)
+          </div>
+          <div class="sense-card-mini">
+            <svg viewBox="0 0 64 64">
+              <polygon points="32,10 14,50 50,50" fill="#fed7aa" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="26" cy="43" r="3" fill="#9a3412"/>
+              <circle cx="38" cy="43" r="3" fill="#9a3412"/>
+            </svg>
+            Hidung (Segitiga)
+          </div>
+          <div class="sense-card-mini">
+            <svg viewBox="0 0 64 64">
+              <path d="M14 20 Q32 14 50 20 Q50 52 32 52 Q14 52 14 20 Z" fill="#fb7185" stroke="#be123c" stroke-width="4"/>
+              <line x1="32" y1="20" x2="32" y2="42" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+            Lidah (Pengecap)
+          </div>
+          <div class="sense-card-mini">
+            <svg viewBox="0 0 64 64">
+              <path d="M18 48 L18 28 C18 24 24 24 24 28 L24 32 L24 18 C24 14 30 14 30 18 L30 30 L30 16 C30 12 36 12 36 16 L36 30 L36 20 C36 16 42 16 42 20 L42 36 C42 46 36 52 29 52 C22 52 18 50 18 48 Z" fill="#fde68a" stroke="#d97706" stroke-width="3.5" stroke-linejoin="round"/>
+            </svg>
+            Tangan / Kulit
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="input-name">Nama Panggilan (Opsional)</label>
+            <input type="text" id="input-name" placeholder="Default: Teman Cilik" maxlength="30">
+          </div>
+          <div class="form-group">
+            <label for="input-school">Asal Sekolah / Kelompok (Opsional)</label>
+            <input type="text" id="input-school" placeholder="Default: TK Lignita" maxlength="40">
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="btn-open-goal">🎯 Tujuan Belajar</button>
+          <button type="button" class="btn btn-soft" id="btn-open-guide">📖 Petunjuk Bermain</button>
+        </div>
+
+        <div class="btn-row" style="margin-top:20px;">
+          <button type="button" class="btn btn-orange" id="btn-start" style="font-size:1.25rem; padding:18px 36px;">
+            🚀 Mulai Petualangan!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU MISI -->
+    <section id="screen-menu" class="screen">
+      <div class="card">
+        <div class="dash-stats">
+          <div>
+            <h2 style="margin-bottom:2px;">Halo, <span id="disp-name">Teman Cilik</span>! 👋</h2>
+            <div style="color:var(--muted); font-weight:700;" id="disp-school">TK Lignita</div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <div class="stat-pill" id="disp-progress">Progres: 0 / 3 Misi</div>
+            <div class="stat-pill score" id="disp-score">Skor: 0 / 100</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" aria-label="Progres misi">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="mission-grid">
+          <div class="mission-card" id="mcard-1">
+            <div>
+              <span class="mission-tag">Misi 1 • 3 Soal</span>
+              <h3 style="margin:6px 0;">Pilihan Ganda Bentuk</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-top:0;">
+                Hubungkan bentuk geometri &amp; jumlah pancaindra dengan fungsinya.
+              </p>
+              <div id="mstatus-1" style="font-weight:800; font-size:0.9rem; margin-bottom:12px; color:var(--muted);">Belum selesai</div>
+            </div>
+            <button type="button" class="btn btn-blue" id="mbtn-1">Mulai Misi 1</button>
+          </div>
+
+          <div class="mission-card" id="mcard-2">
+            <div>
+              <span class="mission-tag">Misi 2 • 3 Soal</span>
+              <h3 style="margin:6px 0;">Menjodohkan Kartu</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-top:0;">
+                Pasangkan <strong>Pancaindra &amp; Bentuk</strong> dengan <strong>Fungsi &amp; Jumlah</strong>.
+              </p>
+              <div id="mstatus-2" style="font-weight:800; font-size:0.9rem; margin-bottom:12px; color:var(--muted);">Belum selesai</div>
+            </div>
+            <button type="button" class="btn btn-blue" id="mbtn-2">Mulai Misi 2</button>
+          </div>
+
+          <div class="mission-card" id="mcard-3">
+            <div>
+              <span class="mission-tag">Misi 3 • 3 Soal</span>
+              <h3 style="margin:6px 0;">Klasifikasi Objek</h3>
+              <p style="color:var(--muted); font-size:0.92rem; margin-top:0;">
+                Kelompokkan benda/kegiatan yang cocok dengan bentuk &amp; fungsi pancaindra.
+              </p>
+              <div id="mstatus-3" style="font-weight:800; font-size:0.9rem; margin-bottom:12px; color:var(--muted);">Belum selesai</div>
+            </div>
+            <button type="button" class="btn btn-blue" id="mbtn-3">Mulai Misi 3</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:22px;">
+          <button type="button" class="btn btn-soft" id="btn-menu-goal">🎯 Tujuan Belajar</button>
+          <button type="button" class="btn btn-soft" id="btn-menu-guide">📖 Petunjuk</button>
+          <button type="button" class="btn btn-green" id="btn-to-result" disabled>
+            🏆 Lihat Hasil Akhir (Selesaikan 3 Misi)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. AREA PERMAINAN -->
+    <section id="screen-game" class="screen">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+          <div>
+            <span class="hero-badge" id="game-tag" style="margin-bottom:4px;">Misi 1</span>
+            <h2 id="game-title" style="margin:0;">Judul Misi</h2>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" id="btn-back-menu" style="min-height:46px; padding:8px 16px; font-size:0.95rem;">⬅ Kembali ke Menu</button>
+            <button type="button" class="btn btn-danger-soft" id="btn-reset-game" style="min-height:46px; padding:8px 16px; font-size:0.95rem;">🔄 Reset Sesi</button>
+          </div>
+        </div>
+
+        <div id="practice-notice" class="practice-badge" style="display:none;">
+          🔒 Mode Latihan Ulang — Skor tidak berubah (Maks 100 dari percobaan pertama)
+        </div>
+
+        <div id="game-step" style="font-weight:800; color:var(--muted); margin-bottom:8px;">Soal 1 dari 3</div>
+        <div id="game-content"></div>
+
+        <div id="game-feedback" class="feedback" role="status" aria-live="polite"></div>
+
+        <div class="btn-row" style="justify-content:space-between; align-items:center;">
+          <button type="button" class="btn btn-soft" id="btn-retry-mission" style="display:none;">🔁 Ulangi Misi Ini</button>
+          <button type="button" class="btn btn-orange" id="btn-next" style="display:none; margin-left:auto;">Lanjut →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HASIL AKHIR & PIAGAM -->
+    <section id="screen-result" class="screen">
+      <div class="card" style="text-align:center;">
+        <span class="hero-badge">Yeay! Semua 3 Misi Selesai 🎉</span>
+        <h2 style="margin-bottom:4px;">Hebat Sekali, <span id="res-name">Teman Cilik</span>!</h2>
+        <div style="color:var(--muted); font-weight:800;" id="res-school">TK Lignita</div>
+
+        <div class="score-circle">
+          <div style="font-size:0.8rem; font-weight:800;">SKOR AKHIR</div>
+          <div class="big" id="res-score">0</div>
+          <div style="font-size:0.8rem; font-weight:700;">dari 100</div>
+        </div>
+
+        <h3 id="res-predicate" style="color:var(--orange-dark); font-size:1.5rem; margin:6px 0;">Bintang Cerdas!</h3>
+        <p id="res-msg" style="color:var(--muted); max-width:540px; margin:0 auto; font-weight:600;"></p>
+
+        <div class="summary-grid">
+          <div class="summary-tile">
+            <div style="font-size:0.85rem; color:var(--muted);">Misi 1 (Pilihan Ganda)</div>
+            <div style="font-size:1.4rem; color:#0369a1;" id="res-m1">0/3 Benar</div>
+          </div>
+          <div class="summary-tile">
+            <div style="font-size:0.85rem; color:var(--muted);">Misi 2 (Menjodohkan)</div>
+            <div style="font-size:1.4rem; color:#0369a1;" id="res-m2">0/3 Benar</div>
+          </div>
+          <div class="summary-tile">
+            <div style="font-size:0.85rem; color:var(--muted);">Misi 3 (Klasifikasi)</div>
+            <div style="font-size:1.4rem; color:#0369a1;" id="res-m3">0/3 Benar</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-soft" id="btn-result-menu">🏠 Kembali ke Menu</button>
+          <button type="button" class="btn btn-blue" id="btn-copy">📋 Salin Laporan</button>
+          <button type="button" class="btn btn-orange" id="btn-print">🖨️ Cetak Piagam / PDF</button>
+          <button type="button" class="btn btn-danger-soft" id="btn-reset-end">🔄 Reset Sesi</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL TUJUAN PEMBELAJARAN -->
+  <div class="modal-backdrop" id="modal-goal" role="dialog" aria-modal="true" aria-labelledby="modal-goal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-goal-title">🎯 Tujuan Pembelajaran</h3>
+        <button type="button" class="hdr-btn" id="close-goal-x" aria-label="Tutup">✖ Tutup</button>
+      </div>
+      <p style="font-size:1.05rem; margin-top:0;">
+        Melalui game <strong>Petualangan Ceria: Bentuk &amp; Hitung Pancaindra</strong>, peserta didik jenjang TK (Area Matematika) diharapkan mampu:
+      </p>
+      <ul style="font-size:1.02rem; line-height:1.65; padding-left:20px;">
+        <li>Mengenal <strong>bentuk geometri</strong> sederhana pada pancaindra (lingkaran/bulat, oval/melengkung, segitiga/mancung).</li>
+        <li>Menghitung <strong>jumlah</strong> pancaindra (seperti 2 mata, 2 telinga, 1 hidung, 5 jari tangan).</li>
+        <li><strong>Menganalisis hubungan</strong> antara bentuk serta fungsi pancaindra melalui kegiatan pilihan ganda, menjodohkan, dan klasifikasi objek.</li>
+      </ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-blue" id="close-goal-btn">Mengerti &amp; Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PETUNJUK BERMAIN -->
+  <div class="modal-backdrop" id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="modal-guide-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-guide-title">📖 Petunjuk Bermain</h3>
+        <button type="button" class="hdr-btn" id="close-guide-x" aria-label="Tutup">✖ Tutup</button>
+      </div>
+      <ol style="font-size:1.02rem; line-height:1.65; padding-left:20px; margin-top:0;">
+        <li>Isi <strong>Nama Panggilan</strong> dan <strong>Asal Sekolah/Kelompok</strong> jika diinginkan (opsional).</li>
+        <li>Tekan <strong>Mulai Petualangan!</strong> untuk membuka 3 misi seru (total 9 soal).</li>
+        <li><strong>Misi 1 (Pilihan Ganda):</strong> Pilih jawaban gambar/teks yang paling tepat.</li>
+        <li><strong>Misi 2 (Menjodohkan):</strong> Ketuk 1 kartu kiri (Pancaindra &amp; Bentuk), lalu ketuk kartu kanan (Fungsi &amp; Jumlah) yang sesuai.</li>
+        <li><strong>Misi 3 (Klasifikasi):</strong> Pilih objek/kegiatan yang cocok dengan bentuk &amp; fungsi pancaindra.</li>
+        <li>Skor maksimal <strong>100</strong> dihitung dari <strong>percobaan pertama</strong>. Tombol <em>Latihan Ulang</em> tidak menambah skor.</li>
+        <li>Setelah semua 3 misi selesai, tombol <strong>Lihat Hasil Akhir</strong> akan terbuka untuk melihat skor, menyalin laporan, dan mencetak Piagam/PDF!</li>
+      </ol>
+      <div class="btn-row">
+        <button type="button" class="btn btn-orange" id="close-guide-btn">Siap Bermain!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIAGAM PENGHARGAAN (KHUSUS CETAK / PDF) -->
+  <section class="print-cert" id="print-cert">
+    <div style="font-size:1rem; font-weight:900; color:#f97316; letter-spacing:2px;">TK LIGNITA • AREA MATEMATIKA</div>
+    <h1 style="font-size:2.4rem; color:#0284c7; margin:12px 0 6px;">PIAGAM PENGHARGAAN</h1>
+    <p style="font-size:1.1rem; margin:0 0 14px;">Diberikan dengan bangga kepada:</p>
+    <h2 style="font-size:2rem; color:#0f172a; border-bottom:3px solid #facc15; display:inline-block; padding:0 28px 6px;" id="cert-name">Teman Cilik</h2>
+    <p style="font-size:1.05rem; color:#475569; margin:6px 0 16px;" id="cert-school">TK Lignita</p>
+    <p style="font-size:1.1rem; max-width:580px; margin:0 auto 18px;">
+      Telah menyelesaikan game edukasi <strong>“Petualangan Ceria: Bentuk &amp; Hitung Pancaindra”</strong> dengan penuh semangat dan meraih skor akhir:
+    </p>
+    <div style="font-size:2.8rem; font-weight:900; color:#15803d;" id="cert-score">100 / 100</div>
+    <div style="font-size:1.25rem; font-weight:900; color:#f97316; margin-bottom:30px;" id="cert-pred">Bintang Cerdas!</div>
+    <div style="display:flex; justify-content:space-around; margin-top:42px; font-size:1rem;">
+      <div>
+        <div>Tanggal</div>
+        <div style="font-weight:900; margin-top:34px;" id="cert-date">-</div>
+      </div>
+      <div>
+        <div>Guru Pembimbing</div>
+        <div style="font-weight:900; margin-top:34px; text-decoration:underline;">Ramadhani, S.Pd</div>
+        <div>TK Lignita</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Pesan</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "tk_lignita_pancaindra_v2";
+      const TOTAL_Q = 9;
+
+      // ===== SVG INLINE =====
+      const svgIcons = {
+        circle: '<svg viewBox="0 0 64 64" width="52" height="52"><circle cx="32" cy="32" r="24" fill="#38bdf8" stroke="#0284c7" stroke-width="4"/></svg>',
+        oval: '<svg viewBox="0 0 64 64" width="52" height="52"><ellipse cx="32" cy="32" rx="16" ry="26" fill="#fde047" stroke="#ca8a04" stroke-width="4"/></svg>',
+        triangle: '<svg viewBox="0 0 64 64" width="52" height="52"><polygon points="32,8 8,54 56,54" fill="#fb923c" stroke="#c2410c" stroke-width="4" stroke-linejoin="round"/></svg>',
+        eye: '<svg viewBox="0 0 120 70" width="120" height="70"><ellipse cx="60" cy="35" rx="50" ry="28" fill="#fff" stroke="#0284c7" stroke-width="5"/><circle cx="60" cy="35" r="20" fill="#0ea5e9"/><circle cx="60" cy="35" r="9" fill="#0f172a"/><circle cx="67" cy="27" r="4" fill="#fff"/></svg>',
+        eyeSmall: '<svg viewBox="0 0 64 64" width="46" height="46"><ellipse cx="32" cy="32" rx="26" ry="16" fill="#fff" stroke="#0284c7" stroke-width="4"/><circle cx="32" cy="32" r="10" fill="#0ea5e9"/><circle cx="32" cy="32" r="4.5" fill="#0f172a"/></svg>',
+        ear: '<svg viewBox="0 0 90 100" width="90" height="90"><ellipse cx="45" cy="50" rx="30" ry="42" fill="#fde68a" stroke="#ea580c" stroke-width="5"/><path d="M35 32 C56 30 58 64 38 72" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/></svg>',
+        earSmall: '<svg viewBox="0 0 64 64" width="46" height="46"><ellipse cx="32" cy="32" rx="18" ry="24" fill="#fde68a" stroke="#ea580c" stroke-width="4"/><path d="M26 22 C36 20 38 38 28 42" fill="none" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/></svg>',
+        nose: '<svg viewBox="0 0 100 90" width="100" height="90"><polygon points="50,10 16,76 84,76" fill="#fed7aa" stroke="#ea580c" stroke-width="5" stroke-linejoin="round"/><circle cx="38" cy="64" r="6" fill="#9a3412"/><circle cx="62" cy="64" r="6" fill="#9a3412"/></svg>',
+        noseSmall: '<svg viewBox="0 0 64 64" width="46" height="46"><polygon points="32,10 14,50 50,50" fill="#fed7aa" stroke="#ea580c" stroke-width="4" stroke-linejoin="round"/><circle cx="26" cy="43" r="3" fill="#9a3412"/><circle cx="38" cy="43" r="3" fill="#9a3412"/></svg>',
+        rainbow: '<svg viewBox="0 0 64 64" width="52" height="52"><path d="M8 46 A24 24 0 0 1 56 46" fill="none" stroke="#ef4444" stroke-width="5"/><path d="M14 46 A18 18 0 0 1 50 46" fill="none" stroke="#facc15" stroke-width="5"/><path d="M20 46 A12 12 0 0 1 44 46" fill="none" stroke="#22c55e" stroke-width="5"/></svg>',
+        bell: '<svg viewBox="0 0 64 64" width="52" height="52"><path d="M18 46 C18 24 24 14 32 14 C40 14 46 24 46 46 L52 50 L12 50 Z" fill="#facc15" stroke="#ca8a04" stroke-width="3.5"/><circle cx="32" cy="54" r="5" fill="#ca8a04"/></svg>',
+        flower: '<svg viewBox="0 0 64 64" width="52" height="52"><circle cx="32" cy="18" r="9" fill="#f472b6"/><circle cx="45" cy="28" r="9" fill="#f472b6"/><circle cx="40" cy="44" r="9" fill="#f472b6"/><circle cx="24" cy="44" r="9" fill="#f472b6"/><circle cx="19" cy="28" r="9" fill="#f472b6"/><circle cx="32" cy="32" r="9" fill="#facc15"/></svg>',
+        book: '<svg viewBox="0 0 64 64" width="52" height="52"><rect x="12" y="12" width="40" height="40" rx="6" fill="#38bdf8" stroke="#0284c7" stroke-width="3.5"/><line x1="32" y1="12" x2="32" y2="52" stroke="#fff" stroke-width="3"/></svg>',
+        drum: '<svg viewBox="0 0 64 64" width="52" height="52"><ellipse cx="32" cy="22" rx="22" ry="9" fill="#fef08a" stroke="#ca8a04" stroke-width="3.5"/><rect x="10" y="22" width="44" height="24" fill="#fb923c" stroke="#c2410c" stroke-width="3.5"/><ellipse cx="32" cy="46" rx="22" ry="8" fill="#ea580c"/></svg>',
+        icecream: '<svg viewBox="0 0 64 64" width="52" height="52"><polygon points="22,30 42,30 32,56" fill="#fde68a" stroke="#d97706" stroke-width="3"/><circle cx="32" cy="24" r="12" fill="#fb7185" stroke="#be123c" stroke-width="3"/></svg>'
+      };
+
+      // ===== DATA MISI 1: PILIHAN GANDA (3 SOAL) =====
+      const m1Data = [
+        {
+          visual: svgIcons.eye,
+          q: "Bagian tengah mata untuk melihat memiliki bentuk seperti...",
+          options: [
+            { label: "Lingkaran (Bulat)", icon: svgIcons.circle },
+            { label: "Oval", icon: svgIcons.oval },
+            { label: "Segitiga", icon: svgIcons.triangle }
+          ],
+          answer: 0,
+          explain: "Hebat! Bola mata berbentuk lingkaran (bulat) yang membantu kita melihat warna dan benda di sekitar."
+        },
+        {
+          visual: svgIcons.ear,
+          q: "Kita punya 2 telinga melengkung seperti oval. Apa fungsi telinga?",
+          options: [
+            { label: "Mencium wangi", icon: svgIcons.flower },
+            { label: "Menangkap suara", icon: svgIcons.bell },
+            { label: "Melihat warna", icon: svgIcons.rainbow }
+          ],
+          answer: 1,
+          explain: "Benar sekali! 2 telinga yang berbentuk oval/melengkung menangkap suara seperti lonceng atau musik agar terdengar jelas."
+        },
+        {
+          visual: svgIcons.nose,
+          q: "Kita punya 1 hidung yang bentuknya mirip segitiga untuk...",
+          options: [
+            { label: "Mencium bau", icon: svgIcons.flower },
+            { label: "Mendengar lagu", icon: svgIcons.drum },
+            { label: "Membaca buku", icon: svgIcons.book }
+          ],
+          answer: 0,
+          explain: "Pintar! Hidung yang berjumlah 1 dan berbentuk segitiga punya 2 lubang untuk bernapas dan mencium wangi bunga."
+        }
+      ];
+
+      // ===== DATA MISI 2: MENJODOHKAN (3 PASANGAN) =====
+      const m2Pairs = [
+        {
+          id: "eye",
+          leftLabel: "Mata (Bulat / Oval)",
+          leftIcon: svgIcons.eyeSmall,
+          rightLabel: "2 buah • Untuk melihat",
+          rightIcon: svgIcons.rainbow,
+          explain: "Tepat! Kita punya 2 mata berbentuk bulat/oval untuk melihat indahnya pelangi dan benda sekitar."
+        },
+        {
+          id: "ear",
+          leftLabel: "Telinga (Melengkung)",
+          leftIcon: svgIcons.earSmall,
+          rightLabel: "2 buah • Menangkap suara",
+          rightIcon: svgIcons.bell,
+          explain: "Hebat! Kita punya 2 telinga melengkung untuk menangkap suara lonceng dan musik."
+        },
+        {
+          id: "nose",
+          leftLabel: "Hidung (Segitiga)",
+          leftIcon: svgIcons.noseSmall,
+          rightLabel: "1 buah • Mencium bau",
+          rightIcon: svgIcons.flower,
+          explain: "Benar! Kita punya 1 hidung berbentuk segitiga untuk mencium wangi bunga."
+        }
+      ];
+
+      // ===== DATA MISI 3: KLASIFIKASI OBJEK (3 SOAL) =====
+      const m3Data = [
+        {
+          visual: svgIcons.eye,
+          q: "Manakah benda yang cocok dinikmati dengan MATA (bulat/melihat)?",
+          options: [
+            { label: "Buku Bergambar", icon: svgIcons.book },
+            { label: "Bunyi Lonceng", icon: svgIcons.bell },
+            { label: "Wangi Bunga", icon: svgIcons.flower }
+          ],
+          answer: 0,
+          explain: "Keren! Buku bergambar memiliki warna dan bentuk yang bisa kita lihat menggunakan mata."
+        },
+        {
+          visual: svgIcons.ear,
+          q: "Manakah benda yang menghasilkan suara untuk TELINGA (melengkung/mendengar)?",
+          options: [
+            { label: "Es Krim Manis", icon: svgIcons.icecream },
+            { label: "Gendang / Drum", icon: svgIcons.drum },
+            { label: "Bunga Mawar", icon: svgIcons.flower }
+          ],
+          answer: 1,
+          explain: "Betul sekali! Gendang/drum berbunyi nyaring dan ditangkap oleh 2 telinga kita yang melengkung."
+        },
+        {
+          visual: svgIcons.nose,
+          q: "Manakah benda yang aromanya bisa dicium oleh HIDUNG (1 buah/segitiga)?",
+          options: [
+            { label: "Bunga Harum", icon: svgIcons.flower },
+            { label: "Buku Cerita", icon: svgIcons.book },
+            { label: "Suara Lonceng", icon: svgIcons.bell }
+          ],
+          answer: 0,
+          explain: "Hebat! Wangi bunga yang harum masuk melalui lubang hidung kita yang berbentuk segitiga."
+        }
+      ];
+
+      // ===== STATE APLIKASI =====
+      let state = {
+        name: "Teman Cilik",
+        school: "TK Lignita",
+        muted: false,
+        missions: {
+          1: { done: false, correct: 0 },
+          2: { done: false, correct: 0 },
+          3: { done: false, correct: 0 }
+        }
+      };
+
+      let activeMission = 0;
+      let qIndex = 0;
+      let tempCorrect = 0;
+      let isPractice = false;
+      let answered = false;
+
+      // State Misi 2 (Menjodohkan)
+      let m2PickLeft = null;
+      let m2Matched = new Set();
+      let m2Mistakes = new Set();
+      let m2RightOrder = [m2Pairs[1], m2Pairs[2], m2Pairs[0]];
+
+      // ===== AUDIO SINTETIS AMAN (TRY/CATCH) =====
+      let audioCtx = null;
+      function getAudioContext() {
+        if (state.muted) return null;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, type, delay) {
+        try {
+          const ctx = getAudioContext();
+          if (!ctx) return;
+          const now = ctx.currentTime + (delay || 0);
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type || "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + (dur || 0.14));
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + (dur || 0.14) + 0.03);
+        } catch (err) {
+          // Diamkan jika browser membatasi audio
+        }
+      }
+
+      function sfxClick() { playTone(560, 0.08, "triangle", 0); }
+      function sfxCorrect() {
+        playTone(523, 0.12, "sine", 0);
+        playTone(659, 0.14, "sine", 0.09);
+        playTone(784, 0.18, "sine", 0.18);
+      }
+      function sfxWrong() {
+        playTone(260, 0.16, "sine", 0);
+        playTone(210, 0.2, "sine", 0.12);
+      }
+      function sfxWin() {
+        [523, 659, 784, 1046].forEach(function (f, i) {
+          playTone(f, 0.2, "triangle", i * 0.1);
+        });
+      }
+
+      // ===== PENYIMPANAN LOKAL =====
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              state.name = typeof parsed.name === "string" ? parsed.name : "Teman Cilik";
+              state.school = typeof parsed.school === "string" ? parsed.school : "TK Lignita";
+              state.muted = Boolean(parsed.muted);
+              if (parsed.missions) {
+                [1, 2, 3].forEach(function (n) {
+                  if (parsed.missions[n]) {
+                    state.missions[n].done = Boolean(parsed.missions[n].done);
+                    state.missions[n].correct = Number(parsed.missions[n].correct) || 0;
+                  }
+                });
+              }
+            }
+          }
+        } catch (err) {}
+      }
+
+      function saveState() {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {}
+      }
+
+      // ===== HELPER UI =====
+      function byId(id) { return document.getElementById(id); }
+
+      function doneCount() {
+        return [1, 2, 3].filter(function (n) { return state.missions[n].done; }).length;
+      }
+
+      function calcScore() {
+        const totalCorrect = state.missions[1].correct + state.missions[2].correct + state.missions[3].correct;
+        return Math.round((totalCorrect / TOTAL_Q) * 100);
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = byId("toast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("show");
+        }, 2600);
+      }
+
+      function showScreen(id) {
+        document.querySelectorAll(".screen").forEach(function (s) {
+          s.classList.remove("active");
+        });
+        const target = byId(id);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openModal(id) {
+        sfxClick();
+        const el = byId(id);
+        if (el) el.classList.add("show");
+      }
+
+      function closeModal(id) {
+        sfxClick();
+        const el = byId(id);
+        if (el) el.classList.remove("show");
+      }
+
+      function updateUI() {
+        const done = doneCount();
+        const score = calcScore();
+
+        byId("audio-icon").textContent = state.muted ? "🔇" : "🔊";
+        byId("audio-label").textContent = state.muted ? "Suara Off" : "Suara On";
+        byId("disp-name").textContent = state.name;
+        byId("disp-school").textContent = state.school;
+        byId("disp-progress").textContent = "Progres: " + done + " / 3 Misi";
+        byId("disp-score").textContent = "Skor: " + score + " / 100";
+        byId("progress-fill").style.width = ((done / 3) * 100) + "%";
+
+        [1, 2, 3].forEach(function (n) {
+          const m = state.missions[n];
+          const card = byId("mcard-" + n);
+          const st = byId("mstatus-" + n);
+          const btn = byId("mbtn-" + n);
+          if (m.done) {
+            card.classList.add("done");
+            st.textContent = "✅ Selesai (" + m.correct + "/3 benar)";
+            st.style.color = "var(--green-dark)";
+            btn.textContent = "🔁 Latihan Ulang Misi " + n;
+            btn.className = "btn btn-soft";
+          } else {
+            card.classList.remove("done");
+            st.textContent = "Belum selesai";
+            st.style.color = "var(--muted)";
+            btn.textContent = "Mulai Misi " + n;
+            btn.className = "btn btn-blue";
+          }
+        });
+
+        const resBtn = byId("btn-to-result");
+        resBtn.disabled = done < 3;
+        resBtn.textContent = done === 3
+          ? "🏆 Lihat Hasil Akhir!"
+          : "🏆 Lihat Hasil Akhir (" + done + "/3 Misi)";
+      }
+
+      function goMenu() {
+        sfxClick();
+        updateUI();
+        showScreen("screen-menu");
+      }
+
+      function showFb(ok, title, msg) {
+        const fb = byId("game-feedback");
+        fb.className = "feedback show " + (ok ? "ok" : "no");
+        fb.innerHTML = '<div style="font-size:1.12rem; margin-bottom:2px;">' + title + '</div><div>' + msg + '</div>';
+      }
+
+      function hideFb() {
+        const fb = byId("game-feedback");
+        fb.className = "feedback";
+        fb.innerHTML = "";
+      }
+
+      // ===== LOGIKA MISI =====
+      function openMission(num) {
+        sfxClick();
+        activeMission = num;
+        qIndex = 0;
+        tempCorrect = 0;
+        answered = false;
+        isPractice = state.missions[num].done;
+
+        byId("practice-notice").style.display = isPractice ? "inline-flex" : "none";
+        byId("game-tag").textContent = "Misi " + num;
+        byId("game-title").textContent =
+          num === 1 ? "Pilihan Ganda Bentuk & Fungsi" :
+          num === 2 ? "Menjodohkan Kartu Pancaindra" :
+          "Klasifikasi Objek Pancaindra";
+
+        byId("btn-retry-mission").style.display = "inline-flex";
+
+        if (num === 2) {
+          m2PickLeft = null;
+          m2Matched = new Set();
+          m2Mistakes = new Set();
+          m2RightOrder = [m2Pairs[1], m2Pairs[2], m2Pairs[0]];
+        }
+
+        renderStep();
+        showScreen("screen-game");
+      }
+
+      function renderStep() {
+        hideFb();
+        answered = false;
+        const nextBtn = byId("btn-next");
+        nextBtn.style.display = "none";
+
+        const content = byId("game-content");
+        const step = byId("game-step");
+
+        if (activeMission === 1 || activeMission === 3) {
+          const dataset = activeMission === 1 ? m1Data : m3Data;
+          const item = dataset[qIndex];
+          step.textContent = "Soal " + (qIndex + 1) + " dari " + dataset.length;
+          content.innerHTML =
+            '<div class="q-visual">' + item.visual + '</div>' +
+            '<div class="q-text">' + item.q + '</div>' +
+            '<div class="options-grid">' +
+            item.options.map(function (o, i) {
+              return '<button type="button" class="opt-card" data-opt="' + i + '">' +
+                o.icon + '<span>' + o.label + '</span></button>';
+            }).join("") +
+            '</div>';
+
+          content.querySelectorAll(".opt-card").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              handleChoice(Number(btn.getAttribute("data-opt")), btn, dataset);
+            });
+          });
+        } else if (activeMission === 2) {
+          step.textContent = "Pasangkan semua (" + m2Matched.size + " dari " + m2Pairs.length + " selesai)";
+          content.innerHTML =
+            '<p style="text-align:center; font-weight:700; color:var(--muted); margin-top:0;">' +
+            'Ketuk satu <strong>Pancaindra &amp; Bentuk</strong> di kiri, lalu ketuk <strong>Fungsi &amp; Jumlah</strong> di kanan!</p>' +
+            '<div class="match-grid">' +
+              '<div><div class="match-col-title">Pancaindra &amp; Bentuk</div>' +
+              m2Pairs.map(function (p) {
+                const isDone = m2Matched.has(p.id);
+                const isAct = m2PickLeft === p.id;
+                return '<button type="button" class="match-btn ' + (isDone ? "matched" : (isAct ? "active" : "")) + '" ' +
+                  (isDone ? "disabled" : "") + ' data-left="' + p.id + '">' +
+                  p.leftIcon + '<span>' + (isDone ? "✅ " : "") + p.leftLabel + '</span></button>';
+              }).join("") +
+              '</div>' +
+              '<div><div class="match-col-title">Fungsi &amp; Jumlah</div>' +
+              m2RightOrder.map(function (p) {
+                const isDone = m2Matched.has(p.id);
+                return '<button type="button" class="match-btn ' + (isDone ? "matched" : "") + '" ' +
+                  (isDone ? "disabled" : "") + ' data-right="' + p.id + '">' +
+                  p.rightIcon + '<span>' + (isDone ? "✅ " : "") + p.rightLabel + '</span></button>';
+              }).join("") +
+              '</div>' +
+            '</div>';
+
+          content.querySelectorAll("[data-left]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-left");
+              if (m2Matched.has(id)) return;
+              sfxClick();
+              m2PickLeft = id;
+              renderStep();
+            });
+          });
+
+          content.querySelectorAll("[data-right]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              const id = btn.getAttribute("data-right");
+              if (!m2PickLeft) {
+                showToast("Ketuk dulu satu kartu di sebelah kiri!");
+                return;
+              }
+              if (m2Matched.has(id)) return;
+
+              if (m2PickLeft === id) {
+                const pair = m2Pairs.find(function (x) { return x.id === id; });
+                m2Matched.add(id);
+                if (!m2Mistakes.has(id)) tempCorrect++;
+                m2PickLeft = null;
+                sfxCorrect();
+                renderStep();
+                showFb(true, "✅ Pasangan Tepat!", pair.explain);
+              } else {
+                m2Mistakes.add(m2PickLeft);
+                btn.classList.add("flash-wrong");
+                sfxWrong();
+                showFb(false, "🤗 Belum cocok ya", "Coba lihat lagi: bentuk dan jumlah pancaindra ini cocoknya dengan fungsi yang mana?");
+                setTimeout(function () { btn.classList.remove("flash-wrong"); }, 450);
+              }
+            });
+          });
+
+          if (m2Matched.size === m2Pairs.length) {
+            nextBtn.textContent = "Selesai Misi 2 →";
+            nextBtn.style.display = "inline-flex";
+          }
+        }
+      }
+
+      function handleChoice(idx, btn, dataset) {
+        if (answered) return;
+        answered = true;
+        const item = dataset[qIndex];
+        const allBtns = byId("game-content").querySelectorAll(".opt-card");
+        allBtns.forEach(function (b, i) {
+          b.disabled = true;
+          if (i === item.answer) b.classList.add("correct");
+        });
+
+        if (idx === item.answer) {
+          tempCorrect++;
+          sfxCorrect();
+          showFb(true, "🌟 Benar Sekali!", item.explain);
+        } else {
+          btn.classList.add("wrong");
+          sfxWrong();
+          showFb(false, "🤗 Ayo Coba Ingat!", item.explain);
+        }
+
+        const nextBtn = byId("btn-next");
+        nextBtn.textContent = qIndex < dataset.length - 1 ? "Soal Berikutnya →" : "Selesai Misi " + activeMission + " →";
+        nextBtn.style.display = "inline-flex";
+      }
+
+      function finishMission() {
+        if (!isPractice) {
+          state.missions[activeMission].done = true;
+          state.missions[activeMission].correct = tempCorrect;
+          saveState();
+          showToast("Yeay! Misi " + activeMission + " selesai!");
+        } else {
+          showToast("Latihan ulang selesai. Skor tidak berubah.");
+        }
+        sfxWin();
+        updateUI();
+        showScreen("screen-menu");
+      }
+
+      // ===== HASIL AKHIR & KONFETI =====
+      function getPredicate(score) {
+        if (score >= 85) return { title: "Bintang Cerdas! ⭐", msg: "Wah keren sekali! Kamu sudah pintar menghubungkan bentuk, jumlah, dan fungsi pancaindra." };
+        if (score >= 60) return { title: "Hebat Sekali! 👏", msg: "Bagus sekali! Sedikit latihan lagi pasti jadi makin jago." };
+        return { title: "Ayo Berlatih Lagi! 💪", msg: "Tidak apa-apa, tetap semangat ya! Yuk latihan lagi supaya makin pintar." };
+      }
+
+      function showResult() {
+        if (doneCount() < 3) {
+          showToast("Selesaikan dulu semua 3 misi untuk melihat hasil akhir!");
+          return;
+        }
+        sfxWin();
+        const score = calcScore();
+        const pred = getPredicate(score);
+
+        byId("res-name").textContent = state.name;
+        byId("res-school").textContent = state.school;
+        byId("res-score").textContent = score;
+        byId("res-predicate").textContent = pred.title;
+        byId("res-msg").textContent = pred.msg;
+        byId("res-m1").textContent = state.missions[1].correct + "/3 Benar";
+        byId("res-m2").textContent = state.missions[2].correct + "/3 Benar";
+        byId("res-m3").textContent = state.missions[3].correct + "/3 Benar";
+
+        const today = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        byId("cert-name").textContent = state.name;
+        byId("cert-school").textContent = state.school;
+        byId("cert-score").textContent = score + " / 100";
+        byId("cert-pred").textContent = pred.title;
+        byId("cert-date").textContent = today;
+
+        showScreen("screen-result");
+        launchConfetti();
+      }
+
+      function launchConfetti() {
+        try {
+          const c = byId("confetti-canvas");
+          const ctx = c.getContext("2d");
+          c.width = window.innerWidth;
+          c.height = window.innerHeight;
+          const colors = ["#0ea5e9", "#22c55e", "#facc15", "#f97316", "#ec4899"];
+          const bits = Array.from({ length: 85 }, function () {
+            return {
+              x: Math.random() * c.width,
+              y: -20 - Math.random() * 180,
+              s: 6 + Math.random() * 7,
+              vx: -2 + Math.random() * 4,
+              vy: 2 + Math.random() * 4,
+              c: colors[Math.floor(Math.random() * colors.length)]
+            };
+          });
+          let frame = 0;
+          function draw() {
+            ctx.clearRect(0, 0, c.width, c.height);
+            bits.forEach(function (b) {
+              b.x += b.vx;
+              b.y += b.vy;
+              ctx.fillStyle = b.c;
+              ctx.fillRect(b.x, b.y, b.s, b.s);
+            });
+            frame++;
+            if (frame < 130) {
+              window.requestAnimationFrame(draw);
+            } else {
+              ctx.clearRect(0, 0, c.width, c.height);
+            }
+          }
+          draw();
+        } catch (err) {}
+      }
+
+      function copyReport() {
+        sfxClick();
+        const score = calcScore();
+        const pred = getPredicate(score).title;
+        const text = [
+          "LAPORAN HASIL: PETUALANGAN CERIA BENTUK & HITUNG PANCAINDRA",
+          "Nama Anak: " + state.name,
+          "Asal Sekolah/Kelompok: " + state.school,
+          "Skor Akhir: " + score + " / 100 (" + pred + ")",
+          "Rincian: Misi 1 (" + state.missions[1].correct + "/3), Misi 2 (" + state.missions[2].correct + "/3), Misi 3 (" + state.missions[3].correct + "/3)",
+          "Guru Pembuat: Ramadhani, S.Pd • TK Lignita"
+        ].join("\n");
+
+        function fallbackCopy() {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            showToast("Laporan berhasil disalin!");
+          } catch (e) {
+            showToast("Gagal menyalin laporan.");
+          }
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Laporan berhasil disalin!");
+          }).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function resetSession() {
+        sfxClick();
+        state.missions = {
+          1: { done: false, correct: 0 },
+          2: { done: false, correct: 0 },
+          3: { done: false, correct: 0 }
+        };
+        activeMission = 0;
+        qIndex = 0;
+        tempCorrect = 0;
+        isPractice = false;
+        answered = false;
+        m2PickLeft = null;
+        m2Matched = new Set();
+        m2Mistakes = new Set();
+        saveState();
+        updateUI();
+        showScreen("screen-home");
+        showToast("Sesi game berhasil direset.");
+      }
+
+      // ===== PENGIKATAN EVENT LISTENER =====
+      byId("btn-start").addEventListener("click", function () {
+        sfxClick();
+        state.name = byId("input-name").value.trim() || "Teman Cilik";
+        state.school = byId("input-school").value.trim() || "TK Lignita";
+        saveState();
+        updateUI();
+        showScreen("screen-menu");
+      });
+
+      byId("btn-audio").addEventListener("click", function () {
+        state.muted = !state.muted;
+        saveState();
+        updateUI();
+        if (!state.muted) sfxClick();
+      });
+
+      byId("btn-menu-top").addEventListener("click", goMenu);
+      byId("btn-back-menu").addEventListener("click", goMenu);
+      byId("btn-result-menu").addEventListener("click", goMenu);
+
+      byId("btn-reset-top").addEventListener("click", resetSession);
+      byId("btn-reset-game").addEventListener("click", resetSession);
+      byId("btn-reset-end").addEventListener("click", resetSession);
+
+      byId("mbtn-1").addEventListener("click", function () { openMission(1); });
+      byId("mbtn-2").addEventListener("click", function () { openMission(2); });
+      byId("mbtn-3").addEventListener("click", function () { openMission(3); });
+
+      byId("btn-retry-mission").addEventListener("click", function () {
+        if (activeMission) openMission(activeMission);
+      });
+
+      byId("btn-next").addEventListener("click", function () {
+        sfxClick();
+        if (activeMission === 2) {
+          finishMission();
+          return;
+        }
+        const maxLen = activeMission === 1 ? m1Data.length : m3Data.length;
+        if (qIndex < maxLen - 1) {
+          qIndex++;
+          renderStep();
+        } else {
+          finishMission();
+        }
+      });
+
+      byId("btn-to-result").addEventListener("click", showResult);
+      byId("btn-copy").addEventListener("click", copyReport);
+      byId("btn-print").addEventListener("click", function () {
+        sfxClick();
+        try {
+          window.print();
+        } catch (err) {
+          showToast("Gunakan menu Cetak pada browser untuk menyimpan PDF.");
+        }
+      });
+
+      // Modal Tujuan & Petunjuk
+      byId("btn-open-goal").addEventListener("click", function () { openModal("modal-goal"); });
+      byId("btn-menu-goal").addEventListener("click", function () { openModal("modal-goal"); });
+      byId("close-goal-x").addEventListener("click", function () { closeModal("modal-goal"); });
+      byId("close-goal-btn").addEventListener("click", function () { closeModal("modal-goal"); });
+
+      byId("btn-open-guide").addEventListener("click", function () { openModal("modal-guide"); });
+      byId("btn-menu-guide").addEventListener("click", function () { openModal("modal-guide"); });
+      byId("close-guide-x").addEventListener("click", function () { closeModal("modal-guide"); });
+      byId("close-guide-btn").addEventListener("click", function () { closeModal("modal-guide"); });
+
+      // Tutup modal saat klik area luar
+      ["modal-goal", "modal-guide"].forEach(function (id) {
+        byId(id).addEventListener("click", function (e) {
+          if (e.target === byId(id)) closeModal(id);
+        });
+      });
+
+      // ===== INISIALISASI =====
+      loadState();
+      byId("input-name").value = state.name === "Teman Cilik" ? "" : state.name;
+      byId("input-school").value = state.school === "TK Lignita" ? "" : state.school;
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
